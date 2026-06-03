@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebKTra</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+            /* Tông màu cam chủ đạo */
+            .navbar {
+                background-color: #fff3e0 !important;
+                border-bottom: 2px solid #ff9800 !important;
+            }
+
+            .navbar-brand {
+                color: #e65100 !important;
+            }
+
+            .btn-success {
+                background-color: #ff9800 !important;
+                border: none;
+            }
+
+            .btn-outline-primary {
+                border-color: #ff9800;
+                color: #ff9800;
+            }
+
+                .btn-outline-primary:hover {
+                    background-color: #ff9800;
+                    color: white;
+                }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light mb-4 shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">WebKTra</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Courses" asp-action="Index">Quản lý học phần</a>
+                        </li>
+                        @if (User.IsInRole("STUDENT"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Enroll" asp-action="MyCourses">Học phần của tôi</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <form asp-controller="Home" asp-action="Index" method="get" class="d-flex me-3">
+                        <div class="input-group input-group-sm">
+                            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control border-warning" placeholder="Tìm kiếm..." />
+                            <button type="submit" class="btn btn-outline-warning">Tìm</button>
+                        </div>
+                    </form>
+
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item align-self-center me-3">
+                                <small class="text-muted">Chào, <b style="color:#e65100;">@User.Identity.Name</b></small>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-outline-danger" asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item me-2">
+                                <a class="btn btn-sm btn-outline-primary" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-success text-white" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5 py-3" style="background-color: #fff3e0;">
+        <div class="container text-center">
+            &copy; 2026 - WebKTra - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

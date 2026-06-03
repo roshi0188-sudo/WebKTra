@@ -1,0 +1,30 @@
+﻿@model WebKTra.Models.Course
+
+@{
+    ViewData["Title"] = "Xóa học phần";
+}
+
+<h2>Xác nhận xóa</h2>
+<h4 class="text-danger">Bạn có chắc chắn muốn xóa học phần này không?</h4>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Tên học phần</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Tín chỉ</dt>
+        <dd class="col-sm-9">@Model.Credits</dd>
+
+        <dt class="col-sm-3">Giảng viên</dt>
+        <dd class="col-sm-9">@Model.Lecturer</dd>
+
+        <dt class="col-sm-3">Danh mục</dt>
+        <dd class="col-sm-9">@Model.Category.Name</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xóa" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>

@@ -1,0 +1,40 @@
+﻿@model WebKTra.Models.Course
+
+@{
+    ViewData["Title"] = "Thêm học phần";
+}
+
+<h2>Thêm học phần mới</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label">Tên học phần</label>
+                <input asp-for="Name" class="form-control" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Chọn hình ảnh</label>
+                <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Credits" class="control-label">Tín chỉ</label>
+                <input asp-for="Credits" class="form-control" type="number" required />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Lecturer" class="control-label">Giảng viên</label>
+                <input asp-for="Lecturer" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="CategoryId" class="control-label">Danh mục</label>
+                <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Tạo mới" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+﻿@model WebKTra.Helpers.PaginatedList<WebKTra.Models.Course>
+
+@{
+    ViewData["Title"] = "Danh sách học phần";
+}
+
+<h2 class="mb-4 text-center">Các học phần đang mở</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="@item.Image" class="card-img-top" alt="@item.Name" style="height: 200px; object-fit: cover;">
+
+                <div class="card-body">
+                    <h5 class="card-title text-primary">@item.Name</h5>
+                    <p class="card-text">
+                        <strong>Tín chỉ:</strong> @item.Credits <br />
+                        <strong>Giảng viên:</strong> @item.Lecturer
+                    </p>
+
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("STUDENT"))
+                    {
+                        var enrolledIds = ViewBag.EnrolledCourseIds as List<int>;
+
+                        @if (enrolledIds != null && enrolledIds.Contains(item.Id))
+                        {
+                            <form asp-controller="Enroll" asp-action="UnenrollCourse" method="post">
+                                <input type="hidden" name="courseId" value="@item.Id" />
+                                <button type="submit" class="btn btn-danger w-100 fw-bold">Hủy đăng ký</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Enroll" asp-action="EnrollCourse" method="post">
+                                <input type="hidden" name="courseId" value="@item.Id" />
+                                <button type="submit" class="btn btn-success w-100 fw-bold">Đăng ký</button>
+                            </form>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+<div class="d-flex justify-content-center mt-4">
+    <ul class="pagination">
+        <li class="page-item @prevDisabled">
+            <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageIndex - 1)">Trang trước</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">Trang @Model.PageIndex / @Model.TotalPages</span>
+        </li>
+        <li class="page-item @nextDisabled">
+            <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageIndex + 1)">Trang tiếp</a>
+        </li>
+    </ul>
+</div>

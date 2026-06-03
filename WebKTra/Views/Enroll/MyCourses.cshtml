@@ -1,0 +1,37 @@
+﻿@model IEnumerable<WebKTra.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Học phần của tôi";
+}
+
+<h2 class="mb-4">Học phần đã đăng ký</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Bạn chưa đăng ký học phần nào.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-primary">
+            <tr>
+                <th>Tên học phần</th>
+                <th>Số tín chỉ</th>
+                <th>Giảng viên</th>
+                <th>Ngày đăng ký</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Course.Name</td>
+                    <td>@item.Course.Credits</td>
+                    <td>@item.Course.Lecturer</td>
+                    <td>@item.EnrollDate.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Quay lại trang chủ</a>

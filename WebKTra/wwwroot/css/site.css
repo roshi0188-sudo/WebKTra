@@ -1,0 +1,61 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+:root {
+    --primary-orange: #ff9800;
+    --soft-orange: #fff3e0;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --border-radius: 12px;
+}
+
+/* Bo góc tất cả các thành phần */
+.card, .btn, .form-control, .table {
+    border-radius: var(--border-radius) !important;
+}
+
+/* Thêm đổ bóng mềm mại cho Card và Table */
+.card, .table-responsive {
+    box-shadow: var(--card-shadow);
+    border: none !important;
+}
+
+/* Cải thiện Header của bảng */
+thead {
+    background-color: var(--soft-orange) !important;
+    color: #e65100;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Nút bấm trông "nổi" và tinh tế hơn */
+.btn {
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+    }
